@@ -34,4 +34,5 @@ export type CalendarEntry = {
   notes?: string;
   updatedAt: string;
   createdAt?: string;
+  completedAt?: string;
 };

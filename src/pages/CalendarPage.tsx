@@ -511,6 +511,21 @@ export function CalendarPage() {
     }
   };
 
+  const markSelectedCompleted = async () => {
+    if (!selectedEntry || selectedEntry.status !== "booked" || selectedEntry.completedAt) return;
+    setIsSaving(true);
+    try {
+      const subId = await getSubAccountId();
+      await updateCalendarEntry(selectedEntry.id, {
+        completedAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }, subId);
+      await fetchCalendarEntries();
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   const deleteSelectedEntries = async () => {
     if (!selectedEntries.length) return;
 
@@ -921,6 +936,17 @@ export function CalendarPage() {
               className="mt-2 w-full rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-amber-700"
             >
               Set Unavailable
+            </button>
+          )}
+
+          {selectedStatus === "booked" && (
+            <button
+              type="button"
+              onClick={markSelectedCompleted}
+              disabled={isSaving || Boolean(selectedEntry?.completedAt)}
+              className="mt-2 w-full rounded-lg bg-purple-700 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {selectedEntry?.completedAt ? "Hair completed" : "Mark hair completed"}
             </button>
           )}
 
