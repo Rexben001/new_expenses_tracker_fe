@@ -148,9 +148,11 @@ export function nextCalendarStartTime(
       .filter((minutes) => minutes >= 0),
   );
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  const earliest = dateKey === today
+  const nextAfterExisting = occupied.size ? Math.max(...occupied) + 30 : 8 * 60;
+  const earliestByDate = dateKey === today
     ? Math.ceil((now.getHours() * 60 + now.getMinutes()) / 30) * 30
     : 8 * 60;
+  const earliest = Math.max(earliestByDate, nextAfterExisting);
 
   for (let minutes = 8 * 60; minutes <= 19 * 60; minutes += 30) {
     if (minutes >= earliest && !occupied.has(minutes)) return timeFromMinutes(minutes);
