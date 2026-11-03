@@ -863,8 +863,15 @@ export function CalendarPage() {
                       {formatHairStyle(client.hairStyle)}
                     </p>
                     {client.hairStyle?.additionalDetails && (
-                      <p className="mt-1 line-clamp-2 text-xs text-red-700 dark:text-red-100">
+                      <p className="mt-1 whitespace-pre-wrap text-xs text-red-700 dark:text-red-100">
+                        <span className="font-semibold">Style details:</span>{" "}
                         {client.hairStyle.additionalDetails}
+                      </p>
+                    )}
+                    {client.notes && (
+                      <p className="mt-1 whitespace-pre-wrap text-xs text-red-700 dark:text-red-100">
+                        <span className="font-semibold">Client notes:</span>{" "}
+                        {client.notes}
                       </p>
                     )}
                   </div>
