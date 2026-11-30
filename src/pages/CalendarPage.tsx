@@ -112,6 +112,8 @@ const hairStyleOptions: { value: HairStyleOption; label: string }[] = [
   { value: "jayda wayda", label: "Jayda Wayda" },
   { value: "fulani braids", label: "Fulani braids" },
   { value: "stitch braids", label: "Stitch braids" },
+  { value: "under-wig cornrows", label: "Underwig cornrows" },
+  { value: "natural hair braids", label: "Natural Hair braids" }
 ];
 
 const hairSizeOptions: { value: HairSizeOption; label: string }[] = [
@@ -268,12 +270,12 @@ export function CalendarPage() {
         ? selectedClients.length
           ? selectedClients
           : [{
-              ...createBlankClient(),
-              startTime: nextCalendarStartTime(
-                selectedDateKey,
-                calendarEntries,
-              ),
-            }]
+            ...createBlankClient(),
+            startTime: nextCalendarStartTime(
+              selectedDateKey,
+              calendarEntries,
+            ),
+          }]
         : [];
 
     setFormError("");
@@ -304,12 +306,12 @@ export function CalendarPage() {
           ? current.clients.length
             ? current.clients
             : [{
-                ...createBlankClient(),
-                startTime: nextCalendarStartTime(
-                  selectedDateKey,
-                  calendarEntries,
-                ),
-              }]
+              ...createBlankClient(),
+              startTime: nextCalendarStartTime(
+                selectedDateKey,
+                calendarEntries,
+              ),
+            }]
           : [],
     }));
   };
@@ -335,12 +337,12 @@ export function CalendarPage() {
       clients: current.clients.map((client, clientIndex) =>
         clientIndex === index
           ? {
-              ...client,
-              hairStyle: {
-                ...normalizeHairStyle(client.hairStyle),
-                ...fields,
-              },
-            }
+            ...client,
+            hairStyle: {
+              ...normalizeHairStyle(client.hairStyle),
+              ...fields,
+            },
+          }
           : client
       ),
     }));
@@ -670,11 +672,10 @@ export function CalendarPage() {
                 key={key}
                 type="button"
                 onClick={() => setCalendarView(key)}
-                className={`rounded-md px-3 py-2 text-xs font-semibold transition ${
-                  active
+                className={`rounded-md px-3 py-2 text-xs font-semibold transition ${active
                     ? "bg-blue-600 text-white shadow-sm"
                     : "text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-                }`}
+                  }`}
               >
                 {label}
               </button>
@@ -710,41 +711,38 @@ export function CalendarPage() {
               const tone = !inMonth
                 ? "border-gray-100 bg-gray-50 text-gray-300 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-600"
                 : status === "booked"
-                ? "border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-100"
-                : status === "available"
-                ? "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-100"
-                : "border-gray-200 bg-gray-50 text-gray-500 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400";
+                  ? "border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-100"
+                  : status === "available"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-100"
+                    : "border-gray-200 bg-gray-50 text-gray-500 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400";
 
               return (
                 <button
                   key={dayKey}
                   type="button"
                   onClick={() => selectDay(day)}
-                  className={`flex min-h-[3.9rem] min-w-0 flex-col rounded-md border p-0.5 text-left transition hover:ring-2 hover:ring-blue-200 dark:hover:ring-blue-900 ${tone} ${
-                    selected
+                  className={`flex min-h-[3.9rem] min-w-0 flex-col rounded-md border p-0.5 text-left transition hover:ring-2 hover:ring-blue-200 dark:hover:ring-blue-900 ${tone} ${selected
                       ? "ring-2 ring-blue-600 ring-offset-1 ring-offset-white dark:ring-blue-300 dark:ring-offset-gray-950"
                       : ""
-                  }`}
+                    }`}
                 >
                   <span
-                    className={`flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-semibold ${
-                      isToday(day)
+                    className={`flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-semibold ${isToday(day)
                         ? "bg-blue-600 text-white dark:bg-blue-500"
                         : ""
-                    }`}
+                      }`}
                   >
                     {format(day, "d")}
                   </span>
 
                   {inMonth && calendarView === "STATUS" && (
                     <span
-                      className={`mt-auto truncate text-[9px] font-semibold capitalize ${
-                        status === "booked"
+                      className={`mt-auto truncate text-[9px] font-semibold capitalize ${status === "booked"
                           ? "text-red-700 dark:text-red-100"
                           : status === "available"
-                          ? "text-emerald-700 dark:text-emerald-100"
-                          : "text-gray-500 dark:text-gray-400"
-                      }`}
+                            ? "text-emerald-700 dark:text-emerald-100"
+                            : "text-gray-500 dark:text-gray-400"
+                        }`}
                     >
                       {status}
                     </span>
@@ -770,11 +768,10 @@ export function CalendarPage() {
 
                   {inMonth && calendarView === "DETAILS" && status !== "booked" && (
                     <span
-                      className={`mt-auto truncate text-[9px] font-semibold capitalize ${
-                        status === "available"
+                      className={`mt-auto truncate text-[9px] font-semibold capitalize ${status === "available"
                           ? "text-emerald-700 dark:text-emerald-100"
                           : "text-gray-500 dark:text-gray-400"
-                      }`}
+                        }`}
                     >
                       {status}
                     </span>
@@ -796,13 +793,12 @@ export function CalendarPage() {
               </p>
             </div>
             <span
-              className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${
-                selectedStatus === "booked"
+              className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${selectedStatus === "booked"
                   ? "bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-100"
                   : selectedStatus === "available"
-                  ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-100"
-                  : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
-              }`}
+                    ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-100"
+                    : "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+                }`}
             >
               {selectedStatus}
             </span>
@@ -1142,161 +1138,161 @@ export function CalendarPage() {
                       Style details · {formatHairStyle(client.hairStyle)}
                     </summary>
                     <div className="border-t border-gray-200 p-3 dark:border-gray-700">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <div>
-                      <label className="mb-1 block text-xs text-gray-500 dark:text-gray-300">
-                        Style
-                      </label>
-                      <select
-                        value={client.hairStyle?.style ?? "knotless"}
-                        onChange={(event) =>
-                          selectHairOption(index, "style", event.target.value)
-                        }
-                        className={inputClass}
-                      >
-                        {hairStyleSuggestions.map((style) => (
-                          <option key={style} value={style}>
-                            {optionLabel(style)}
-                          </option>
-                        ))}
-                        <option value={ADD_NEW_HAIR_OPTION}>＋ Add new style</option>
-                      </select>
-                      {newHairOption?.clientIndex === index &&
-                        newHairOption.field === "style" && (
-                          <div className="mt-2 flex gap-1.5">
-                            <input
-                              autoFocus
-                              value={newHairOption.value}
-                              onChange={(event) =>
-                                setNewHairOption({
-                                  ...newHairOption,
-                                  value: event.target.value,
-                                })
-                              }
-                              onKeyDown={(event) => {
-                                if (event.key === "Enter") {
-                                  event.preventDefault();
-                                  saveNewHairOption();
-                                }
-                              }}
-                              placeholder="New style"
-                              className={inputClass}
-                            />
-                            <button
-                              type="button"
-                              disabled={!newHairOption.value.trim()}
-                              onClick={saveNewHairOption}
-                              className="rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white disabled:opacity-50"
-                            >
-                              Add
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setNewHairOption(undefined)}
-                              className="rounded-lg border border-gray-200 px-2 text-xs dark:border-gray-700"
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        )}
-                    </div>
-                    <div>
-                      <label className="mb-1 block text-xs text-gray-500 dark:text-gray-300">
-                        Size
-                      </label>
-                      <select
-                        value={normalizeHairStyle(client.hairStyle).size}
-                        onChange={(event) =>
-                          updateClientHairStyle(index, {
-                            size: event.target.value as HairSizeOption,
-                          })
-                        }
-                        className={inputClass}
-                      >
-                        {hairSizeOptions.map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="mb-1 block text-xs text-gray-500 dark:text-gray-300">
-                        Length
-                      </label>
-                      <select
-                        value={client.hairStyle?.length ?? "bra"}
-                        onChange={(event) =>
-                          selectHairOption(index, "length", event.target.value)
-                        }
-                        className={inputClass}
-                      >
-                        {hairLengthSuggestions.map((length) => (
-                          <option key={length} value={length}>
-                            {optionLabel(length)}
-                          </option>
-                        ))}
-                        <option value={ADD_NEW_HAIR_OPTION}>＋ Add new length</option>
-                      </select>
-                      {newHairOption?.clientIndex === index &&
-                        newHairOption.field === "length" && (
-                          <div className="mt-2 flex gap-1.5">
-                            <input
-                              autoFocus
-                              value={newHairOption.value}
-                              onChange={(event) =>
-                                setNewHairOption({
-                                  ...newHairOption,
-                                  value: event.target.value,
-                                })
-                              }
-                              onKeyDown={(event) => {
-                                if (event.key === "Enter") {
-                                  event.preventDefault();
-                                  saveNewHairOption();
-                                }
-                              }}
-                              placeholder="New length"
-                              className={inputClass}
-                            />
-                            <button
-                              type="button"
-                              disabled={!newHairOption.value.trim()}
-                              onClick={saveNewHairOption}
-                              className="rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white disabled:opacity-50"
-                            >
-                              Add
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setNewHairOption(undefined)}
-                              className="rounded-lg border border-gray-200 px-2 text-xs dark:border-gray-700"
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        )}
-                    </div>
-                  </div>
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        <div>
+                          <label className="mb-1 block text-xs text-gray-500 dark:text-gray-300">
+                            Style
+                          </label>
+                          <select
+                            value={client.hairStyle?.style ?? "knotless"}
+                            onChange={(event) =>
+                              selectHairOption(index, "style", event.target.value)
+                            }
+                            className={inputClass}
+                          >
+                            {hairStyleSuggestions.map((style) => (
+                              <option key={style} value={style}>
+                                {optionLabel(style)}
+                              </option>
+                            ))}
+                            <option value={ADD_NEW_HAIR_OPTION}>＋ Add new style</option>
+                          </select>
+                          {newHairOption?.clientIndex === index &&
+                            newHairOption.field === "style" && (
+                              <div className="mt-2 flex gap-1.5">
+                                <input
+                                  autoFocus
+                                  value={newHairOption.value}
+                                  onChange={(event) =>
+                                    setNewHairOption({
+                                      ...newHairOption,
+                                      value: event.target.value,
+                                    })
+                                  }
+                                  onKeyDown={(event) => {
+                                    if (event.key === "Enter") {
+                                      event.preventDefault();
+                                      saveNewHairOption();
+                                    }
+                                  }}
+                                  placeholder="New style"
+                                  className={inputClass}
+                                />
+                                <button
+                                  type="button"
+                                  disabled={!newHairOption.value.trim()}
+                                  onClick={saveNewHairOption}
+                                  className="rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white disabled:opacity-50"
+                                >
+                                  Add
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setNewHairOption(undefined)}
+                                  className="rounded-lg border border-gray-200 px-2 text-xs dark:border-gray-700"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            )}
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-xs text-gray-500 dark:text-gray-300">
+                            Size
+                          </label>
+                          <select
+                            value={normalizeHairStyle(client.hairStyle).size}
+                            onChange={(event) =>
+                              updateClientHairStyle(index, {
+                                size: event.target.value as HairSizeOption,
+                              })
+                            }
+                            className={inputClass}
+                          >
+                            {hairSizeOptions.map((option) => (
+                              <option key={option.value} value={option.value}>
+                                {option.label}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div>
+                          <label className="mb-1 block text-xs text-gray-500 dark:text-gray-300">
+                            Length
+                          </label>
+                          <select
+                            value={client.hairStyle?.length ?? "bra"}
+                            onChange={(event) =>
+                              selectHairOption(index, "length", event.target.value)
+                            }
+                            className={inputClass}
+                          >
+                            {hairLengthSuggestions.map((length) => (
+                              <option key={length} value={length}>
+                                {optionLabel(length)}
+                              </option>
+                            ))}
+                            <option value={ADD_NEW_HAIR_OPTION}>＋ Add new length</option>
+                          </select>
+                          {newHairOption?.clientIndex === index &&
+                            newHairOption.field === "length" && (
+                              <div className="mt-2 flex gap-1.5">
+                                <input
+                                  autoFocus
+                                  value={newHairOption.value}
+                                  onChange={(event) =>
+                                    setNewHairOption({
+                                      ...newHairOption,
+                                      value: event.target.value,
+                                    })
+                                  }
+                                  onKeyDown={(event) => {
+                                    if (event.key === "Enter") {
+                                      event.preventDefault();
+                                      saveNewHairOption();
+                                    }
+                                  }}
+                                  placeholder="New length"
+                                  className={inputClass}
+                                />
+                                <button
+                                  type="button"
+                                  disabled={!newHairOption.value.trim()}
+                                  onClick={saveNewHairOption}
+                                  className="rounded-lg bg-blue-600 px-3 text-xs font-semibold text-white disabled:opacity-50"
+                                >
+                                  Add
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setNewHairOption(undefined)}
+                                  className="rounded-lg border border-gray-200 px-2 text-xs dark:border-gray-700"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            )}
+                        </div>
+                      </div>
 
-                  <div className="mt-3">
-                    <label className="mb-1 block text-xs text-gray-500 dark:text-gray-300">
-                      Additional details
-                    </label>
-                    <textarea
-                      value={
-                        normalizeHairStyle(client.hairStyle).additionalDetails ??
-                        ""
-                      }
-                      onChange={(event) =>
-                        updateClientHairStyle(index, {
-                          additionalDetails: event.target.value,
-                        })
-                      }
-                      rows={2}
-                      className={inputClass}
-                    />
-                  </div>
+                      <div className="mt-3">
+                        <label className="mb-1 block text-xs text-gray-500 dark:text-gray-300">
+                          Additional details
+                        </label>
+                        <textarea
+                          value={
+                            normalizeHairStyle(client.hairStyle).additionalDetails ??
+                            ""
+                          }
+                          onChange={(event) =>
+                            updateClientHairStyle(index, {
+                              additionalDetails: event.target.value,
+                            })
+                          }
+                          rows={2}
+                          className={inputClass}
+                        />
+                      </div>
                     </div>
                   </details>
                 </div>
